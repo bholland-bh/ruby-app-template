@@ -1,0 +1,29 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: bundler-lock
+        name: bundle lock (Gemfile and Gemfile.lock in sync)
+        entry: bundle lock
+        language: system
+        files: ^Gemfile(\.lock)?$
+        pass_filenames: false
+      - id: rubocop
+        name: rubocop
+        entry: bin/rubocop --force-exclusion
+        language: system
+        types: [ruby]
+      - id: brakeman
+        name: brakeman
+        entry: bin/brakeman --no-pager --quiet
+        language: system
+        files: ^(app|config|db|lib)/|^Gemfile(\.lock)?$|^\.ruby-version$
+        pass_filenames: false
