@@ -41,3 +41,5 @@ Pre-commit runs the same RuboCop and Brakeman binstubs as CI, so a local pass ma
 ## Dependency changes
 
 Use Bundler (`bundle add`, `bundle update <gem>`) and commit `Gemfile.lock`. The `bundler-lock` hook fails when the lockfile is out of sync with the `Gemfile`.
+
+There is no system-test job: the template has no browser tests. Add `test/application_system_test_case.rb` and a `system-test` job (`bin/rails db:test:prepare test:system`) when you need them.
