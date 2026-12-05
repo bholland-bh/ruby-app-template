@@ -21,9 +21,9 @@ repos:
         entry: bundle exec rubocop --force-exclusion
         language: system
         types: [ruby]
-      - id: minitest
-        name: minitest
-        entry: bundle exec rake test
+      - id: rspec
+        name: rspec
+        entry: bundle exec rspec
         language: system
-        files: ^(lib|test)/|^(Gemfile(\.lock)?|Rakefile)$
+        files: ^(lib|spec)/|^(Gemfile(\.lock)?|Rakefile|\.rspec)$
         pass_filenames: false

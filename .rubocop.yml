@@ -1,5 +1,5 @@
 plugins:
-  - rubocop-minitest
+  - rubocop-rspec
   - rubocop-rake
 
 AllCops:

@@ -3,8 +3,8 @@
 Template for a plain Ruby application (no Rails), managed with Bundler.
 
 - [Bundler](https://bundler.io/): `Gemfile` and `Gemfile.lock` are committed.
-- [RuboCop](https://rubocop.org/) with `rubocop-minitest` and `rubocop-rake`
-- [Minitest](https://github.com/minitest/minitest) run by Rake, with [SimpleCov](https://github.com/simplecov-ruby/simplecov) enforcing 100% line and branch coverage
+- [RuboCop](https://rubocop.org/) with `rubocop-rspec` and `rubocop-rake`
+- [RSpec](https://rspec.info/), with [SimpleCov](https://github.com/simplecov-ruby/simplecov) enforcing 100% line and branch coverage
 - [bundler-audit](https://github.com/rubysec/bundler-audit) for known gem vulnerabilities
 - [pre-commit](https://pre-commit.com/) (or [prek](https://github.com/j178/prek)): `.pre-commit-config.yaml`
 
@@ -27,7 +27,7 @@ pre-commit install   # or: prek install
 
 ```shell
 bundle exec rubocop
-bundle exec rake test
+bundle exec rspec
 bundle exec bundler-audit check --update
 pre-commit run --all-files
 ```
