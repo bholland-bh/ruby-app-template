@@ -18,12 +18,12 @@ repos:
         pass_filenames: false
       - id: rubocop
         name: rubocop
-        entry: bin/rubocop --force-exclusion
+        entry: bundle exec rubocop --force-exclusion
         language: system
         types: [ruby]
-      - id: brakeman
-        name: brakeman
-        entry: bin/brakeman --no-pager --quiet
+      - id: minitest
+        name: minitest
+        entry: bundle exec rake test
         language: system
-        files: ^(app|config|db|lib)/|^Gemfile(\.lock)?$|^\.ruby-version$
+        files: ^(lib|test)/|^(Gemfile(\.lock)?|Rakefile)$
         pass_filenames: false
