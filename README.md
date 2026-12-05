@@ -6,30 +6,36 @@ Template for a plain Ruby application (no Rails), managed with Bundler.
 - [RuboCop](https://rubocop.org/) with `rubocop-rspec` and `rubocop-rake`
 - [RSpec](https://rspec.info/), with [SimpleCov](https://github.com/simplecov-ruby/simplecov) enforcing 100% line and branch coverage
 - [bundler-audit](https://github.com/rubysec/bundler-audit) for known gem vulnerabilities
-- [pre-commit](https://pre-commit.com/) (or [prek](https://github.com/j178/prek)): `.pre-commit-config.yaml`
+- [mise](https://mise.jdx.dev/) for tool versions and tasks
+- [prek](https://github.com/j178/prek) (or [pre-commit](https://pre-commit.com/)) for checks on commit
+- GitHub Actions for lint, tests, audit and repository checks
+- [Renovate](https://docs.renovatebot.com/) for dependency updates
 
 ## Use this template
 
 1. Click **Use this template** on GitHub, or run `gh repo create <owner>/<name> --template bholland-bh/ruby-app-template`.
-1. Replace `RubyAppTemplate` and `ruby_app_template` with your application name: `grep -rIn 'RubyAppTemplate\|ruby_app_template' . --exclude-dir=.git`. Rename `lib/ruby_app_template*` to match.
-1. Replace this README.
+2. Replace `RubyAppTemplate` and `ruby_app_template` with your application name: `grep -rIn 'RubyAppTemplate\|ruby_app_template' . --exclude-dir=.git`. Rename `lib/ruby_app_template*` to match.
+3. Replace this README.
+4. Install the Renovate GitHub App on the new repository.
 
 ## Setup
 
-Requires the Ruby version in `.ruby-version`.
-
 ```shell
-bundle install
-pre-commit install   # or: prek install
+mise install
+mise run install
+prek install
 ```
 
-## Checks
+Without mise, install the Ruby version in `.ruby-version`, then run `bundle install` and `pre-commit install`.
 
-```shell
-bundle exec rubocop
-bundle exec rspec
-bundle exec bundler-audit check --update
-pre-commit run --all-files
-```
+## Common tasks
 
-Use Bundler (`bundle add`, `bundle update <gem>`) to change dependencies and commit `Gemfile.lock`. The `bundler-lock` hook fails when the lockfile is out of sync with the `Gemfile`.
+| Task           | Command          |
+| -------------- | ---------------- |
+| Run the app    | `bin/app`        |
+| Run tests      | `mise run test`  |
+| Lint           | `mise run lint`  |
+| Run all checks | `mise run check` |
+| Audit gems     | `mise run audit` |
+
+Use Bundler (`bundle add`, `bundle update <gem>`) to change dependencies. Do not edit `Gemfile.lock` by hand.

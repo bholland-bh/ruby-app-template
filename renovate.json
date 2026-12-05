@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "14 days",
+  "packageRules": [
+    {
+      "matchDepNames": ["rubocop", "rubocop-rake", "rubocop-rspec"],
+      "groupName": "rubocop"
+    },
+    {
+      "matchDepNames": ["rspec", "rspec-core", "rspec-expectations", "rspec-mocks"],
+      "groupName": "rspec"
+    },
+    {
+      "matchPackageNames": ["jdx/mise"],
+      "groupName": "mise",
+      "minimumGroupSize": 2
+    },
+    {
+      "matchPackageNames": ["rhysd/actionlint"],
+      "groupName": "actionlint"
+    },
+    {
+      "matchPackageNames": ["yamlfix", "lyz-code/yamlfix"],
+      "groupName": "yamlfix"
+    },
+    {
+      "matchPackageNames": ["mdformat", "hukkin/mdformat"],
+      "groupName": "mdformat"
+    },
+    {
+      "matchPackageNames": ["ruby"],
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^mise\\.toml$/"],
+      "matchStrings": ["min_version = \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "jdx/mise",
+      "packageNameTemplate": "jdx/mise",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}

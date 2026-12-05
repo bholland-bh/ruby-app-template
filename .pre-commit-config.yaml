@@ -1,4 +1,29 @@
 repos:
+  - repo: local
+    hooks:
+      - id: mise-lock
+        name: Update mise lockfile
+        entry: env MISE_SAFE=1 mise lock --platform linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,macos-arm64,macos-x64,windows-x64
+        language: system
+        files: ^mise\.toml$
+        pass_filenames: false
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/lyz-code/yamlfix
+    rev: 1.19.1
+    hooks:
+      - id: yamlfix
+  - repo: https://github.com/hukkin/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        additional_dependencies:
+          - mdformat-footnote
+          - mdformat-frontmatter
+          - mdformat-gfm
+          - mdformat-gfm-alerts
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -8,6 +33,16 @@ repos:
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 44.264.1
+    hooks:
+      - id: renovate-config-validator
+        args:
+          - --strict
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-github-workflows
   - repo: local
     hooks:
       - id: bundler-lock
@@ -20,7 +55,8 @@ repos:
         name: rubocop
         entry: bundle exec rubocop --force-exclusion
         language: system
-        types: [ruby]
+        types:
+          - ruby
       - id: rspec
         name: rspec
         entry: bundle exec rspec

@@ -1,0 +1,30 @@
+min_version = "2026.11.16"
+
+[tools]
+ruby = "4.0.10"
+actionlint = "1.7.12"
+prek = "0.5.9"
+
+[tasks.install]
+description = "Install gems"
+run = "bundle install"
+
+[tasks.check]
+description = "Run all repository checks"
+run = "prek run --all-files"
+
+[tasks.lint]
+description = "Lint with RuboCop"
+run = "bundle exec rubocop"
+
+[tasks.test]
+description = "Run tests"
+run = "bundle exec rspec"
+
+[tasks.audit]
+description = "Audit locked gems"
+run = "bundle exec bundler-audit check --update"
+
+[tasks.lock]
+description = "Update mise.lock for all supported platforms"
+run = "mise lock --platform linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,macos-arm64,macos-x64,windows-x64"
