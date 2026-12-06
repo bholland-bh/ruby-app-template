@@ -47,19 +47,19 @@ repos:
     hooks:
       - id: bundler-lock
         name: bundle lock (Gemfile and Gemfile.lock in sync)
-        entry: bundle lock
+        entry: mise exec -- bundle lock
         language: system
         files: ^Gemfile(\.lock)?$
         pass_filenames: false
       - id: rubocop
         name: rubocop
-        entry: bundle exec rubocop --force-exclusion
+        entry: mise exec -- bundle exec rubocop --force-exclusion
         language: system
         types:
           - ruby
       - id: rspec
         name: rspec
-        entry: bundle exec rspec
+        entry: mise exec -- bundle exec rspec
         language: system
         files: ^(lib|spec)/|^(Gemfile(\.lock)?|Rakefile|\.rspec)$
         pass_filenames: false

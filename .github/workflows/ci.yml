@@ -16,9 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          bundler-cache: true
+          version: 2026.11.16
+          install_args: ruby
+      - name: Install gems
+        run: bundle install --jobs 4
       - name: Lint with RuboCop
         run: bundle exec rubocop -f github
 
@@ -28,9 +31,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          bundler-cache: true
+          version: 2026.11.16
+          install_args: ruby
+      - name: Install gems
+        run: bundle install --jobs 4
       - name: Run tests
         run: bundle exec rspec
 
@@ -40,8 +46,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          bundler-cache: true
+          version: 2026.11.16
+          install_args: ruby
+      - name: Install gems
+        run: bundle install --jobs 4
       - name: Audit gems
         run: bundle exec bundler-audit check --update

@@ -5,6 +5,10 @@ ruby = "4.0.10"
 actionlint = "1.7.12"
 prek = "0.5.9"
 
+[tasks.app]
+description = "Run the app"
+run = "bin/app"
+
 [tasks.install]
 description = "Install gems"
 run = "bundle install"

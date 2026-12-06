@@ -8,16 +8,13 @@ Guidance on how to navigate and modify this codebase.
 - Whenever code is changed:
   - ensure all prek checks pass or are skipped (`prek run --all-files`)
   - Newly added code must keep 100% line and branch coverage (SimpleCov fails the run below that).
-- Run Ruby through Bundler: `bundle exec <command>`.
+- Run all tools through mise (`mise run <task>` or `mise exec -- <command>`) and Ruby gems through Bundler (`bundle exec <command>`).
 - Update README.md whenever behaviour or feature changes are introduced.
 - Diagnose bugs before patching: reproduce minimally to find the exact cause before changing code.
 
 ## Version pins
 
-If the Ruby version changes, change it in all of these files:
-
-- `.ruby-version`
-- `mise.toml`
+Tool versions live in `mise.toml` and `mise.lock`. Change a version in `mise.toml`, then run `mise run lock`. Do not use other version managers or version files such as `.ruby-version`.
 
 If the mise version changes, change `min_version` in `mise.toml` and `version` in the `mise-action` steps of `.github/workflows/repo-checks.yaml`.
 

@@ -6,8 +6,8 @@ Template for a plain Ruby application (no Rails), managed with Bundler.
 - [RuboCop](https://rubocop.org/) with `rubocop-rspec` and `rubocop-rake`
 - [RSpec](https://rspec.info/), with [SimpleCov](https://github.com/simplecov-ruby/simplecov) enforcing 100% line and branch coverage
 - [bundler-audit](https://github.com/rubysec/bundler-audit) for known gem vulnerabilities
-- [mise](https://mise.jdx.dev/) for tool versions and tasks
-- [prek](https://github.com/j178/prek) (or [pre-commit](https://pre-commit.com/)) for checks on commit
+- [mise](https://mise.jdx.dev/) for every tool version (Ruby, prek, actionlint) and task, locally and in CI
+- [prek](https://github.com/j178/prek) for checks on commit
 - GitHub Actions for lint, tests, audit and repository checks
 - [Renovate](https://docs.renovatebot.com/) for dependency updates
 
@@ -25,8 +25,6 @@ mise install
 mise run install
 prek install
 ```
-
-Without mise, install the Ruby version in `.ruby-version`, then run `bundle install` and `pre-commit install`.
 
 ## Common tasks
 
